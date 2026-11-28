@@ -81,6 +81,14 @@
   },
   {
    "@type": "Question",
+   "name": "リザルト画面の「良+」や「精度スコア」とは何ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "良+は、良のなかでも、よりジャストに近いタイミングで叩けた上位の判定です。精度スコアは、叩いたタイミングの正確さを100点満点で表した数値です。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "不具合や質問はどこに送ればいいですか？",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -117,7 +125,7 @@
     <p class="catch">自分の譜面で、太鼓リズムゲームを楽しもう。</p>
     <p class="lead">TaikoUniverseは、TJA形式の譜面を読み込んで遊べる太鼓リズムゲームシミュレーターです。自分の曲フォルダを選ぶと、譜面をカテゴリごとに表示して、好きな曲を演奏できます。</p>
     <nav class="toc" aria-label="このページの目次">
-      <a href="#select">曲選択</a><a href="#play">演奏画面</a><a href="#practice">練習モード</a><a href="#dan">段位道場</a><a href="#settings">演奏設定</a><a href="#env">対応環境</a><a href="#start">遊び方</a><a href="#universetja">UniverseTJA</a><a href="#faq">よくある質問</a>
+      <a href="#select">曲選択</a><a href="#play">演奏画面</a><a href="#practice">練習モード</a><a href="#result">リザルト</a><a href="#dan">段位道場</a><a href="#settings">演奏設定</a><a href="#env">対応環境</a><a href="#start">遊び方</a><a href="#universetja">UniverseTJA</a><a href="#faq">よくある質問</a>
     </nav>
   </section>
 
@@ -141,18 +149,39 @@
   <figure class="shot"><img src="../assets/img/screenshot-3.webp" width="1100" height="618" alt="TaikoUniverseの練習モード。小節の移動ボタンと再生速度の調整ボタンが表示されている" loading="lazy"></figure>
 </section>
 
-  <section class="feat reveal" id="dan">
-  <div class="txt"><span class="num">04</span><h2>ひとりで挑戦する段位道場</h2><p>通常の演奏に加えて、段位道場にも挑戦できます。複数の譜面を続けて演奏し、設定された条件の達成を目指します。段位用のフォルダを選べば、自分の譜面でプレイできます。</p><p>条件ごとに現在の数と各段階の基準が表示されるので、達成度がひと目でわかります。</p></div>
+  <section class="feat reveal" id="result">
+  <div class="txt">
+    <span class="num">04</span>
+    <h2>細かく振り返れるリザルト画面</h2>
+    <p>演奏が終わると、スコアや判定の内訳に加えて、叩いたタイミングのずれまでわかるリザルト画面が表示されます。</p>
+    <dl class="terms">
+      <dt>良+（良の上位判定）</dt>
+      <dd>「良」は、さらに「良+」と「良」に分けて数えられます。良+は、良のなかでも、よりジャストに近いタイミングで叩けた上位の判定です。リザルトの「良の内訳」で、それぞれの数を確認できます。</dd>
+      <dt>精度スコア（100点満点）</dt>
+      <dd>叩いたタイミングの正確さを、100点満点の数値で表したものです。判定の数だけではわかりにくい、タイミングの精度を確認できます。</dd>
+      <dt>判定の統計・分布</dt>
+      <dd>ジャストからのずれの「最早値・最遅値・中央値・標準偏差」をミリ秒（ms）で表示します。マイナスは早め、プラスは遅めです。標準偏差は、ずれのばらつきを表します。「判定の分布」のグラフでは、早め（FAST）と遅め（LATE）の傾向がひと目でわかります。</dd>
+    </dl>
+    <ul class="pts">
+      <li>スコア、良・可・不可、連打数、コンボ数を一覧で表示</li>
+      <li>判定のずれを見て、判定オフセットを調整する目安にもなります</li>
+    </ul>
+  </div>
+  <figure class="shot"><img src="../assets/img/result.webp" width="1100" height="619" alt="TaikoUniverseのリザルト画面。スコア、判定の内訳、良の内訳、判定の統計、精度スコア、判定の分布が表示されている" loading="lazy"></figure>
+</section>
+
+  <section class="feat reveal rev" id="dan">
+  <div class="txt"><span class="num">05</span><h2>ひとりで挑戦する段位道場</h2><p>通常の演奏に加えて、段位道場にも挑戦できます。複数の譜面を続けて演奏し、設定された条件の達成を目指します。段位用のフォルダを選べば、自分の譜面でプレイできます。</p><p>条件ごとに現在の数と各段階の基準が表示されるので、達成度がひと目でわかります。</p></div>
   <figure class="shot"><img src="../assets/img/screenshot-2.webp" width="1100" height="614" alt="TaikoUniverseの段位道場。条件ごとの達成度がバーで表示されている" loading="lazy"></figure>
 </section>
 
-  <section class="feat reveal rev" id="settings">
-  <div class="txt"><span class="num">05</span><h2>自分に合わせた演奏設定</h2><p>キー配置やタイミングを調整して、遊びやすい環境にできます。設定は「サウンド」「エフェクト」「演奏」「表示」「画面」「操作」「その他」の7つに整理されています。</p><ul class="pts"><li>ドン・カッのキーを、好みのキーに変更</li><li>曲ごと、または全曲共通の判定オフセットを設定</li><li>曲の速さやオートプレイなどの演奏オプションを変更</li><li>タッチ太鼓の表示やサイズを調整</li><li>ノーツの効果音、そのほかの効果音、音楽の音量を別々に調整</li></ul></div>
+  <section class="feat reveal" id="settings">
+  <div class="txt"><span class="num">06</span><h2>自分に合わせた演奏設定</h2><p>キー配置やタイミングを調整して、遊びやすい環境にできます。設定は「サウンド」「エフェクト」「演奏」「表示」「画面」「操作」「その他」の7つに整理されています。</p><ul class="pts"><li>ドン・カッのキーを、好みのキーに変更</li><li>曲ごと、または全曲共通の判定オフセットを設定</li><li>曲の速さやオートプレイなどの演奏オプションを変更</li><li>タッチ太鼓の表示やサイズを調整</li><li>ノーツの効果音、そのほかの効果音、音楽の音量を別々に調整</li></ul></div>
   <figure class="shot"><img src="../assets/img/screenshot-4.webp" width="1100" height="618" alt="TaikoUniverseの設定画面。サウンドの音量を個別に調整できる" loading="lazy"></figure>
 </section>
 
   <section class="reveal" id="input">
-    <div class="sec-head"><span class="num">06</span><h2>キーボードでもタッチでも</h2></div>
+    <div class="sec-head"><span class="num">07</span><h2>キーボードでもタッチでも</h2></div>
     <p class="sec-lead">端末や遊ぶ環境に合わせて、操作方法を選べます。</p>
     <div class="cards two">
       <div class="card"><h3>キーボード</h3><p>キーボード操作に対応しています。キー配置は、設定から好みに変更できます。</p></div>
@@ -161,7 +190,7 @@
   </section>
 
   <section class="reveal" id="env">
-    <div class="sec-head"><span class="num">07</span><h2>選べるプレイ環境</h2></div>
+    <div class="sec-head"><span class="num">08</span><h2>選べるプレイ環境</h2></div>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">環境</th><th scope="col">対応状況</th></tr></thead>
       <tbody>
@@ -176,7 +205,7 @@
   </section>
 
   <section class="reveal" id="start">
-    <div class="sec-head"><span class="num">08</span><h2>はじめて遊ぶ方へ</h2></div>
+    <div class="sec-head"><span class="num">09</span><h2>はじめて遊ぶ方へ</h2></div>
     <ol class="steps">
       <li><b>曲の譜面・音源が入ったフォルダを用意します。</b></li>
       <li><b>ゲーム内の曲フォルダ選択から、そのフォルダを選びます。</b></li>
@@ -216,6 +245,7 @@
       <details><summary>iPhone や iPad で遊べますか？</summary><p>現在、iPhone / iPad 向けの配布はありません。ブラウザ版を準備中です。</p></details>
       <details><summary>譜面や音源はついていますか？</summary><p>付属していません。TJA形式の譜面と音源ファイルを、ご自身で用意してください。入手や利用は、それぞれの配布元のルールに従ってください。</p></details>
       <details><summary>キーボードがない端末でも遊べますか？</summary><p>スマートフォンやタブレットでは、画面上のタッチ太鼓で演奏できます。</p></details>
+      <details><summary>リザルト画面の「良+」や「精度スコア」とは何ですか？</summary><p>良+は、良のなかでも、よりジャストに近いタイミングで叩けた上位の判定です。精度スコアは、叩いたタイミングの正確さを100点満点で表した数値です。</p></details>
       <details><summary>不具合や質問はどこに送ればいいですか？</summary><p>公式Discordサーバーで受け付けています。</p></details>
     </div>
   </section>
