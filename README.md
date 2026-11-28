@@ -6,6 +6,7 @@
 
 ```
 index.html            … ホームページ
+features/index.html   … 機能紹介のページ
 updates/index.html    … アップデートノートのページ
 404.html              … ページが見つからないときの画面
 data/config.json      … ★ダウンロードURLなどの設定（ここを編集）
