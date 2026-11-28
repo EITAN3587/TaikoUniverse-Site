@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://eitan3587.github.io/TaikoUniverse-Site/sitemap.xml
