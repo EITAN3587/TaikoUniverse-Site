@@ -47,9 +47,19 @@
   var hint=document.getElementById("hint");
   var chips=document.querySelectorAll(".chip");
 
+  /* ファイルそのもののURL（押すとすぐダウンロードが始まるもの）かどうか */
+  function isDirect(url){
+    return /\/releases\/(?:latest\/)?download\//i.test(url)
+        || /\.(?:exe|msi|zip|7z|rar|apk|dmg|pkg|deb|rpm|appimage|tar\.gz|tgz|tar\.xz)(?:[?#].*)?$/i.test(url)
+        || /[?&]export=download/i.test(url);
+  }
   function setLink(el,url){
-    if(url&&/^https?:\/\//i.test(url)){el.href=url;el.target="_blank";el.rel="noopener";el.removeAttribute("aria-disabled");}
-    else{el.removeAttribute("href");el.removeAttribute("target");el.setAttribute("aria-disabled","true");}
+    if(url&&/^https?:\/\//i.test(url)){
+      el.href=url;
+      if(isDirect(url)){el.removeAttribute("target");el.removeAttribute("rel");}   // その場でダウンロード（ページは移動しない）
+      else{el.target="_blank";el.rel="noopener";}                                  // ページやフォルダは新しいタブで開く
+      el.removeAttribute("aria-disabled");
+    }else{el.removeAttribute("href");el.removeAttribute("target");el.setAttribute("aria-disabled","true");}
   }
 
   function render(){
@@ -76,7 +86,7 @@
       setLink(c,dl[k]);
       if(k==="web"){c.textContent=dl.web?"ブラウザ版":"ブラウザ版（準備中）";}
     });
-    hint.style.display=(os==="mac"||os==="linux")?"":"none";
+    hint.style.display=((os==="mac"||os==="linux")&&dl[os]&&!isDirect(dl[os]))?"":"none";   // フォルダのURLのときだけ注意書きを出す
   }
 
   // リンクが無いボタンは押しても何も起きない
