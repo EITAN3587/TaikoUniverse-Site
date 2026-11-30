@@ -109,3 +109,8 @@ section.block{padding:clamp(56px,9vw,104px) 0}
   .caret{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* 「詳しくはこちら」リンク */
+.more{color:var(--katsu);font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;margin-left:.5em;transition:color .2s}
+.more::after{content:" →"}
+.more:hover{color:#fff}

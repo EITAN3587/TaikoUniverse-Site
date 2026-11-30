@@ -51,7 +51,8 @@ a{color:inherit}
 }
 .nav a:hover,.nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.1)}
 .nav a.ext::after{content:"↗";font-size:.8em;margin-left:.3em;opacity:.7}
-.nav a.cta{background:var(--discord);color:#fff;margin-left:6px}
+.nav a.cta{display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:var(--discord);color:#fff;margin-left:6px}
+.nav a.cta svg{width:1.3em;height:1.3em;flex:none}
 .nav a.cta:hover{background:#6c78ff}
 
 .menu-btn{
