@@ -62,6 +62,41 @@
     }else{el.removeAttribute("href");el.removeAttribute("target");el.setAttribute("aria-disabled","true");}
   }
 
+  // ダウンロード前に対応OSの手順を表示する
+  var dialog=document.getElementById("install-dialog");
+  var dialogLink=document.getElementById("install-download");
+  var dialogTitle=document.getElementById("install-title");
+  var dialogClose=document.getElementById("install-close");
+  var guideSections=document.querySelectorAll("[data-guide]");
+  var opener=null;
+  function openGuide(kind,source){
+    var url=D.downloads[kind];
+    if(!url||!/^https?:\/\//i.test(url))return;
+    opener=source;
+    guideSections.forEach(function(section){section.hidden=section.dataset.guide!==kind;});
+    dialogTitle.textContent=NAMES[kind]+" 版のインストール";
+    setLink(dialogLink,url);
+    dialogLink.textContent=isDirect(url)?"ダウンロードする":"ダウンロードへ進む";
+    document.getElementById("windows-download-step").textContent=isDirect(D.downloads.windows)
+      ?"下のボタンからアップデーターをダウンロードします。"
+      :"下のボタンから配布ページを開き、ファイル一覧（Assets）からアップデーターをダウンロードします。";
+    dialog.showModal();
+    dialogClose.focus();
+  }
+  if(dialog&&typeof dialog.showModal==="function"){
+    document.getElementById("download").addEventListener("click",function(e){
+      var a=e.target.closest&&e.target.closest("a");
+      if(!a||a.getAttribute("aria-disabled")==="true"||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      var kind=a===main?os:a.dataset.os;
+      if(kind==="windows"||kind==="mac"||kind==="android"){
+        e.preventDefault();openGuide(kind,a);
+      }
+    });
+    dialogClose.addEventListener("click",function(){dialog.close();});
+    dialog.addEventListener("click",function(e){if(e.target===dialog)dialog.close();});
+    dialog.addEventListener("close",function(){if(opener)opener.focus();});
+  }
+
   function render(){
     var dl=D.downloads;
     // メインボタン
