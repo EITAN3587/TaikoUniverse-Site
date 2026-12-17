@@ -150,6 +150,27 @@
       .catch(function(err){if(window.console)console.warn("config.json を読み込めませんでした。予備のリンクを使います。",err);});
   }catch(e){}
 
+
+  // 日付の新しいアップデートを1件表示（同日はファイル先頭を優先）
+  fetch("data/updates.txt",{cache:"no-cache"})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+    .then(function(text){
+      var newest=null;
+      text.replace(/\r\n?/g,"\n").split("\n").forEach(function(line){
+        var m=line.match(/^##[ \t]+(.*)$/);if(!m)return;
+        var p=m[1].split("|").map(function(s){return s.trim();});
+        var date=p[0].match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+        if(!date||p.length<2)return;
+        var key=date[1]+("0"+date[2]).slice(-2)+("0"+date[3]).slice(-2);
+        if(newest&&key<=newest.key)return;
+        newest={key:key,date:date[1]+"/"+("0"+date[2]).slice(-2)+"/"+("0"+date[3]).slice(-2),version:p.length>=3?p[1]:"",title:p.length>=3?p.slice(2).join(" | "):p.slice(1).join(" | ")};
+      });
+      if(!newest)return;
+      document.getElementById("latest-update-meta").textContent=[newest.date,newest.version].filter(Boolean).join("  ");
+      document.getElementById("latest-update-title").textContent=newest.title||"(無題)";
+      document.getElementById("latest-update").hidden=false;
+    }).catch(function(){});
+
   // スライドショー（約4秒ごとにフェード）
   var slides=document.querySelectorAll(".slide"),dots=document.querySelectorAll(".dot"),cur=0,timer;
   function show(n){
