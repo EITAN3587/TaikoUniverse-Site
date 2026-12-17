@@ -127,6 +127,48 @@
     </div>
   </div>
 </section></main>
+<dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title" aria-describedby="install-intro">
+  <div class="install-head">
+    <div><span class="install-label">INSTALL GUIDE</span><h2 id="install-title">インストール方法</h2></div>
+    <button class="install-close" type="button" aria-label="閉じる" id="install-close">×</button>
+  </div>
+  <p id="install-intro">公式の配布先から入手したファイルであることを確認してから、以下の手順でインストールしてください。</p>
+  <section class="install-guide" data-guide="windows" hidden>
+    <h3>Windows 版のインストール</h3>
+    <ol>
+      <li id="windows-download-step">下のボタンから配布ページを開き、ファイル一覧（Assets）からアップデーターをダウンロードします。</li>
+      <li>ダウンロードしたファイルを開きます。セキュリティの警告が出た場合は、ファイル名と入手元を確認してください。</li>
+      <li>「Windows によって PC が保護されました」と表示されたら、「詳細情報」を押し、表示された「実行」を押します。</li>
+      <li>アップデーターの画面に従って、TaikoUniverse をダウンロード・起動します。</li>
+    </ol>
+    <p class="install-note">個人開発のアプリのため、発行元を確認できない旨の警告が出ることがあります。別の種類の警告が出た場合は、内容を確認してください。</p>
+  </section>
+  <section class="install-guide" data-guide="mac" hidden>
+    <h3>macOS 版のインストール</h3>
+    <p class="install-note">Apple silicon 搭載の Mac に対応しています。Intel Mac には対応していません。</p>
+    <ol>
+      <li>下のボタンから配布先を開き、macOS 用のファイルをダウンロードします。圧縮ファイルの場合は、ダブルクリックして展開します。</li>
+      <li>「TaikoUniverse.app」を開きます。Apple がアプリを検証できないという警告が出たら、「完了」を押します。</li>
+      <li>画面左上の Apple メニューから「システム設定」→「プライバシーとセキュリティ」を開き、下へスクロールします。</li>
+      <li>TaikoUniverse がブロックされた旨の表示の横にある「このまま開く」を押します。求められた場合は管理者パスワードや Touch ID で認証し、画面の案内に従って開きます。</li>
+    </ol>
+    <p class="install-note">この操作は、公式の配布先から入手したと確認できる場合に行ってください。「このまま開く」はアプリを開こうとした後、一定時間表示されます。</p>
+  </section>
+  <section class="install-guide" data-guide="android" hidden>
+    <h3>Android 版のインストール</h3>
+    <p class="install-note">Android 8.0 以上が必要です。Android 11 以上を推奨します。</p>
+    <ol>
+      <li>下のボタンから配布先を開き、APK ファイルをダウンロードします。APK は Android アプリをインストールするためのファイルです。</li>
+      <li>ダウンロード完了後、通知または「ファイル」アプリの「ダウンロード」から APK ファイルを開きます。</li>
+      <li>初めての場合、「不明なアプリをインストール」などの画面が出ることがあります。「設定」を押し、APK を開いたアプリ（Chrome やファイルアプリなど）に対して「この提供元のアプリを許可」をオンにします。</li>
+      <li>元の画面に戻り、必要なら APK をもう一度開いて「インストール」を押します。完了したら「開く」を押します。</li>
+      <li>インストール後は、手順3でオンにした許可をオフに戻せます。</li>
+    </ol>
+    <p class="install-note">画面の名称や手順は端末や Android のバージョンによって異なります。警告が表示された場合は内容と入手元を確認してください。</p>
+  </section>
+  <a class="btn btn-main install-download" id="install-download" href="#">ダウンロードへ進む</a>
+  <p class="install-after">配布先を開いた後も、この画面に戻って手順を確認できます。</p>
+</dialog>
 <footer class="site-footer">
   <div>
     <img src="./assets/img/icon.webp" width="192" height="192" alt="">
