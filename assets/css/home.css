@@ -137,3 +137,13 @@ section.block{padding:clamp(56px,9vw,104px) 0}
 .more{color:var(--katsu);font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;margin-left:.5em;transition:color .2s}
 .more::after{content:" →"}
 .more:hover{color:#fff}
+
+/* 最新アップデート */
+.latest-update{padding:0 0 24px}
+.latest-update[hidden]{display:none}
+.latest-update h2{font-size:clamp(19px,3vw,24px);margin-bottom:12px}
+.latest-update-card{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-decoration:none}
+.latest-update-card:hover{background:rgba(255,255,255,.1)}
+.latest-update-meta{color:var(--katsu);font-size:13px;font-weight:700}
+.latest-update-title{font-weight:700;flex:1 1 240px}
+.latest-update-more{font-size:13px;color:var(--muted)}
