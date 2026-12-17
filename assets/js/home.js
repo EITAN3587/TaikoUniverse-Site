@@ -6,10 +6,10 @@
   var DEFAULTS={
     downloads:{
       windows:"https://github.com/compass0810/TaikoUniverse-Releases/releases/tag/Updater-5",
-      android:"https://drive.google.com/file/d/17qJhSKVir4BeDKiQU4BuGWDIftQ2tyGh/view?usp=drive_link",
+      android:"https://drive.google.com/file/d/1JNSxSpXmN_ktVJ6A9OeqzmQ4SrIdncJa/view?usp=drive_link",
       mac:"https://drive.google.com/drive/folders/1fVJJ1nGHVJlYaMKkBtTb3VEs4R1fV8AB",
       linux:"https://drive.google.com/drive/folders/1fVJJ1nGHVJlYaMKkBtTb3VEs4R1fV8AB",
-      web:""
+      web:"https://unityroom.com/games/taikouniverse"
     },
     links:{
       universetja:"https://universetja.pages.dev/",
@@ -20,7 +20,7 @@
     windows:"Windows 10/11に対応・アップデーター",
     mac:"Apple silicon (intel mac非対応)",
     linux:"Ubuntu desktop向け",
-    android:"Android11以上推奨",
+    android:"Android 8.0以上必須・Android 11以上推奨",
     web:"すぐにプレイできます"
   };
   var NAMES={windows:"Windows",mac:"macOS",linux:"Linux",android:"Android",web:"ブラウザ版"};
