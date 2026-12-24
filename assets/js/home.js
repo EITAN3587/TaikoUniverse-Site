@@ -69,10 +69,12 @@
   var dialogClose=document.getElementById("install-close");
   var guideSections=document.querySelectorAll("[data-guide]");
   var opener=null;
+  var guideOs;
   function openGuide(kind,source){
     var url=D.downloads[kind];
     if(!url||!/^https?:\/\//i.test(url))return;
     opener=source;
+    guideOs=kind;
     guideSections.forEach(function(section){section.hidden=section.dataset.guide!==kind;});
     dialogTitle.textContent=NAMES[kind]+" 版のインストール";
     setLink(dialogLink,url);
@@ -90,6 +92,12 @@
       var kind=a===main?os:a.dataset.os;
       if(kind==="windows"||kind==="mac"||kind==="android"){
         e.preventDefault();openGuide(kind,a);
+      }
+    });
+    // インストール案内からダウンロードへ進む操作をOS別に計測する
+    dialogLink.addEventListener("click",function(){
+      if(dialog.open&&typeof window.gtag==="function"){
+        window.gtag("event","download_guide_click_"+guideOs);
       }
     });
     dialogClose.addEventListener("click",function(){dialog.close();});
