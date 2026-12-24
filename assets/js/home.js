@@ -105,6 +105,16 @@
     dialog.addEventListener("close",function(){if(opener)opener.focus();});
   }
 
+  // 案内がないLinux版は、ダウンロードボタンから進む操作を計測する
+  document.getElementById("download").addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a");
+    if(!a||!a.getAttribute("href")||a.getAttribute("aria-disabled")==="true")return;
+    var kind=a===main?os:a.dataset.os;
+    if(kind==="linux"&&typeof window.gtag==="function"){
+      window.gtag("event","download_click_linux");
+    }
+  });
+
   function render(){
     var dl=D.downloads;
     // メインボタン
