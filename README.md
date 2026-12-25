@@ -38,7 +38,6 @@ Google Sites 側の作業は不要です。
 | --- | --- |
 | `windows` | Windows版のダウンロードURL |
 | `mac` | macOS版のURL |
-| `linux` | Linux版のURL |
 | `android` | Android版のURL |
 | `web` | ブラウザ版のURL。空 `""` のあいだは「準備中」と表示される |
 | `universetja` | UniverseTJAのページ |

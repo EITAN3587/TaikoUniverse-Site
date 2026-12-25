@@ -8,7 +8,6 @@
       windows:"https://github.com/compass0810/TaikoUniverse-Releases/releases/tag/Updater-5",
       android:"https://drive.google.com/file/d/1JNSxSpXmN_ktVJ6A9OeqzmQ4SrIdncJa/view?usp=drive_link",
       mac:"https://drive.google.com/drive/folders/1fVJJ1nGHVJlYaMKkBtTb3VEs4R1fV8AB",
-      linux:"https://drive.google.com/drive/folders/1fVJJ1nGHVJlYaMKkBtTb3VEs4R1fV8AB",
       web:"https://unityroom.com/games/taikouniverse"
     },
     links:{
@@ -19,11 +18,10 @@
   var SUBS={
     windows:"Windows 10/11に対応・アップデーター",
     mac:"Apple silicon (intel mac非対応)",
-    linux:"Ubuntu desktop向け",
     android:"Android 8.0以上必須・Android 11以上推奨",
     web:"すぐにプレイできます"
   };
-  var NAMES={windows:"Windows",mac:"macOS",linux:"Linux",android:"Android",web:"ブラウザ版"};
+  var NAMES={windows:"Windows",mac:"macOS",android:"Android",web:"ブラウザ版"};
   var D=JSON.parse(JSON.stringify(DEFAULTS));
 
   function detect(){
@@ -36,7 +34,6 @@
     if(/CrOS/i.test(ua)) return "web";
     if(/Win/i.test(plat+ua)) return "windows";
     if(/Mac/i.test(plat+ua)) return "mac";
-    if(/Linux|X11/i.test(plat+ua)) return "linux";
     return "web";
   }
   var os=detect();
@@ -50,7 +47,7 @@
   /* ファイルそのもののURL（押すとすぐダウンロードが始まるもの）かどうか */
   function isDirect(url){
     return /\/releases\/(?:latest\/)?download\//i.test(url)
-        || /\.(?:exe|msi|zip|7z|rar|apk|dmg|pkg|deb|rpm|appimage|tar\.gz|tgz|tar\.xz)(?:[?#].*)?$/i.test(url)
+        || /\.(?:exe|msi|zip|7z|rar|apk|dmg|pkg)(?:[?#].*)?$/i.test(url)
         || /[?&]export=download/i.test(url);
   }
   function setLink(el,url){
@@ -105,16 +102,6 @@
     dialog.addEventListener("close",function(){if(opener)opener.focus();});
   }
 
-  // 案内がないLinux版は、ダウンロードボタンから進む操作を計測する
-  document.getElementById("download").addEventListener("click",function(e){
-    var a=e.target.closest&&e.target.closest("a");
-    if(!a||!a.getAttribute("href")||a.getAttribute("aria-disabled")==="true")return;
-    var kind=a===main?os:a.dataset.os;
-    if(kind==="linux"&&typeof window.gtag==="function"){
-      window.gtag("event","download_click_linux");
-    }
-  });
-
   function render(){
     var dl=D.downloads;
     // メインボタン
@@ -139,7 +126,7 @@
       setLink(c,dl[k]);
       if(k==="web"){c.textContent=dl.web?"ブラウザ版":"ブラウザ版（準備中）";}
     });
-    hint.style.display=((os==="mac"||os==="linux")&&dl[os]&&!isDirect(dl[os]))?"":"none";   // フォルダのURLのときだけ注意書きを出す
+    hint.style.display=(os==="mac"&&dl[os]&&!isDirect(dl[os]))?"":"none";   // フォルダのURLのときだけ注意書きを出す
   }
 
   // リンクが無いボタンは押しても何も起きない
