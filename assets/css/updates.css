@@ -57,6 +57,12 @@
 .body li{margin-top:3px}
 .body li::marker{color:var(--katsu)}
 .body strong{font-weight:900;color:#fff;background:linear-gradient(transparent 62%,rgba(196,63,208,.45) 62%)}
+.body code{
+  padding:.12em .32em;border:1px solid rgba(255,255,255,.2);border-radius:5px;
+  background:#11162d;color:#f3f5ff;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
+  overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
 .body a{color:var(--katsu);text-underline-offset:3px;word-break:break-all}
 
 .msg{text-align:center;color:var(--muted);padding:40px 0;font-weight:500}

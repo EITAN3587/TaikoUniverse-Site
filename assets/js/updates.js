@@ -7,20 +7,30 @@
 
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
-  /* [表示名](URL) と、そのまま貼ったURLをリンクにする */
-  var LINK=/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&'()*+,;=%]+)/g;
-  function inline(s){
-    s=esc(s).replace(LINK,function(m,txt,u1,u2){
-      var u=u1||u2,label=txt||u2;
-      return '<a href="'+u+'" target="_blank" rel="noopener">'+label+'</a>';
-    });
-    return s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  /* バッククォート、太字、リンクを元の文章から拾う */
+  function inline(s,plain){
+    var token=/\x60([^\x60]+)\x60|\*\*((?:\x60[^\x60]+\x60|[^\x60])+?)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&'()*+,;=%]+)/g;
+    var html="",last=0;
+    for(var m of s.matchAll(token)){
+      html+=esc(s.slice(last,m.index));
+      if(m[1]!==undefined){
+        html+=plain?esc(m[1]):"<code>"+esc(m[1])+"</code>";
+      }else if(m[2]!==undefined){
+        var bold=inline(m[2],plain);
+        html+=plain?bold:"<strong>"+bold+"</strong>";
+      }else{
+        var href=esc(m[4]||m[5]),label=esc(m[3]||m[5]);
+        html+=plain?label:'<a href="'+href+'" target="_blank" rel="noopener">'+label+'</a>';
+      }
+      last=m.index+m[0].length;
+    }
+    return html+esc(s.slice(last));
   }
   var BULLET=/^(?:-\s+|・\s*|\*\s+)(.*)$/;
 
   function renderBody(body){
     var html="",para=[],list=[];
-    function flushP(){if(para.length){html+="<p>"+para.map(inline).join("<br>")+"</p>";para=[];}}
+    function flushP(){if(para.length){html+="<p>"+para.map(function(x){return inline(x);}).join("<br>")+"</p>";para=[];}}
     function flushL(){if(list.length){html+="<ul>"+list.map(function(x){return "<li>"+inline(x)+"</li>";}).join("")+"</ul>";list=[];}}
     body.split("\n").forEach(function(l){
       var t=l.trim(),m;
@@ -38,7 +48,7 @@
     return body.split("\n").map(function(l){
       var t=l.trim().replace(/^###\s+/,"");
       var m=t.match(BULLET);if(m)t="・"+m[1];
-      return t.replace(/\[([^\]]+)\]\(https?:\/\/[^\s)]+\)/g,"$1").replace(/\*\*(.+?)\*\*/g,"$1");
+      return inline(t,true);
     }).filter(Boolean).join("  ");
   }
 
@@ -90,7 +100,7 @@
         '<button type="button" class="hd" aria-expanded="'+(open?"true":"false")+'" aria-controls="p'+n.i+'"'+(has?"":" tabindex=\"-1\"")+'>'+
           '<span class="meta">'+(n.date?'<span class="date">'+esc(n.date)+'</span>':"")+(n.ver?'<span class="ver">'+esc(n.ver)+'</span>':"")+'</span>'+
           '<span class="t">'+esc(n.title)+'</span>'+
-          (has?'<span class="pv">'+esc(preview(n.body))+'</span>':"")+
+          (has?'<span class="pv">'+preview(n.body)+'</span>':"")+
           '<span class="chev" aria-hidden="true"></span>'+
         '</button>'+
         (has?'<div class="panel" id="p'+n.i+'"><div><div class="body">'+renderBody(n.body)+'</div></div></div>':"")+
